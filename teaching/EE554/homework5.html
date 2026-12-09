@@ -109,122 +109,46 @@ function toggleDiv(element){
   <div class="post-content">
     <h1 id="homework-5">Homework 5</h1>
 
-<p>Due  at 11:59pm at Nov 15th. Submit to <a href="https://canvas.uw.edu/courses/1828831/assignments/10827992">https://canvas.uw.edu/courses/1828831/assignments/10827992</a>.</p>
+<p>Due December 18th at 11:59pm. Submit to CANVAS at <a href="https://canvas.uw.edu/courses/1917157/assignments/11952772">https://canvas.uw.edu/courses/1917157/assignments/11952772</a>. You should use a computer solver when appriopriate.</p>
 
 <h2 id="problem-1">Problem 1</h2>
 
-<p>Consider the following problem of supplying a load with two generators:</p>
+<p>Let’s say we want to solve the following problem with a chance constraint.</p>
 
-\[\begin{align}
-C(L)=\min\; &amp; x_1^2+ 5 x_1 + 2 x_2^2+ 3 x_2  \\ 
-\mbox{s.t. } &amp; x_1+x_2 = L \\ 
+\[\begin{align} 
+\min \; &amp; x \\
+\mbox{s.t. } &amp; P_d (x\geq d) \geq 0.9 
 \end{align}\]
 
-<p>where \(L&gt;0\) is some load. Find \(C(L)\) and confirm that the price \(C'(L)\) is equal to the dual variable (Lagrange multiplier) associated with the constraint.</p>
+<p>where \(P_d\) is the probability with respect to the demand \(d\).</p>
+
+<p>a) Assume \(d\) is a uniform random variable between \(0.5\) and \(1.5\). What is the optimal solution \(x^*\)?</p>
+
+<p>b) Assume \(d\) is Gaussian, with mean \(1\) and variance \(0.2\). What is the optimal solution \(x^*\)?</p>
+
+<p>c) Let’s say we solve this problem by generating samples of \(d\). How would your reformulate the problem if you’re given samples \(d_1,\dots,d_M\)? To have an accurate solution (as compared to the solutions from the actual probability constraint), would you need more samples for uniform or Gaussian \(d\)?</p>
 
 <h2 id="problem-2">Problem 2</h2>
 
-<p>This problem illustrates that the cost could be nondifferentiable. Consider the following problem</p>
+<p>Consider the following setup. We have a two-bus system and consider two stages. In the first stage, bus 1 has a cheap generator, with cost 10 $/MW. Once determined, tt’s generation cannot be adjusted up in the second stage, but it could be reduced. In the second stage, both bus have some load, labeled \(d_1\) and \(d_2\). Assume they have some expensive generation, with cost 50 $/MW. They are connected by a transmission line with capacity 1.</p>
 
-\[\begin{align}
-C(L)=\min\; &amp; x_1 + 3 x_2  \\ 
-\mbox{s.t. } &amp; x_1+x_2 = L \\ 
-			 &amp; 0 \leq x_1 \leq 1 \\
-			 &amp; x_2 \geq 0
-\end{align}\]
-
-<p>Find \(C(L)\) and plot it. It would not be differentiable at \(L=1\). What is the price of power at \(L=1\)?</p>
+<p>Assume in the second stage, the loads satisfy \(0 \leq d_1 \leq 1, \; 0 \leq d_2 \leq 2\). What is the worst case second stage load? What is the correspoding first stage generation?</p>
 
 <h2 id="problem-3">Problem 3</h2>
 
-<p>Consider the DC power flow model for a three bus fully connected network (e.g., a triangle). Suppose that the line between bus 1 and bus 2 has a capacity of 1 and the other lines have infinite capacity. All lines ahve equal susceptance values (\(b_{ij}\) are all equal). Bus 1 is the generator and buses 2 and 3 are load buses.</p>
-
-<p>a) Suppose that the load at bus 2 is 1 and the load at bus 3 is 0.5. Find the power flow on the lines, if they exist, that satisfies these loads and the line capacity constraint.</p>
-
-<p>b) Suppose that the load at bus 2 is 2 and the load at bus 3 is 4. Find the power flow on the lines, if they exist, that satisfies these loads and the line capacity constraint.</p>
+<p>Same setup as the last problem, but this time the loads satisfy \(0 \leq d_1, 0\leq d_2, d_1^2+d_2^2 \leq 1\). Given a first stage generation, what is the worst case second stage load? What then is the optimal first stage generation? Note, this problem could be challenging. A partial attempt in the right direction suffices for full points.</p>
 
 <h2 id="problem-4">Problem 4</h2>
 
-<p>a) Same setup as the previous problem. Plot the feasible region of the loads at bus \(2\) and bus \(3\) that satisfies the line capacity constraint.</p>
+<p>This is an open-ended question about pricing. Let’s consider a simple two-stage optimization problem. In each of the following problems, the cost is well defined. But how about prices? Imagine the net load \(d\) is made up of some load plus solar generation. Come up with a pricing scheme, meaning there should be a way to compute a price in the unit of $/MW. There are no standard methods here and any nontrivial attempt will suffice.</p>
 
-<p>b) We remove the line between bus $1$ and bus $2$. Find the feasible region of the loads at bus \(2\) and bus \(3\). Is it bigger or smaller than the region in problem a)?</p>
+<p>a) \(\min \; x + 2 E[(x-d)^+]\) where \(d\) is Gaussian with mean \(d_{\text{nom}}\) and standard deviation \(\sigma\).</p>
 
-<h2 id="problem-5">Problem 5</h2>
+<p>b) \(\min \; x + 2 E[(x-d)^+]\) where \(d\) is Gaussian with mean \(d_{\text{nom}}\) and standard deviation \(2\sigma\).</p>
 
-<p>Consider the 3 bus network below with data given in Tables below.</p>
+<p>c) \(\min \; x \mbox{ s.t. } P_d(x \geq d) \geq 0.95\) where \(d\) is uniform from \(0\) to \(1\).</p>
 
-<p><img src="https://www.dropbox.com/scl/fi/89h72xs2afskp8zc5rng2/3bus2.png?rlkey=1qk7awnc7hib0iolfgpb2qlbx&amp;dl=1" alt="Network for problem 5" width="400" /></p>
-
-<table>
-  <thead>
-    <tr>
-      <th>Generator</th>
-      <th>Capacity (MW)</th>
-      <th>Marginal Cost ($/MWh)</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>A</td>
-      <td>150</td>
-      <td>12</td>
-    </tr>
-    <tr>
-      <td>B</td>
-      <td>200</td>
-      <td>15</td>
-    </tr>
-    <tr>
-      <td>C</td>
-      <td>150</td>
-      <td>10</td>
-    </tr>
-    <tr>
-      <td>D</td>
-      <td>400</td>
-      <td>8</td>
-    </tr>
-  </tbody>
-</table>
-
-<p><strong>Table:</strong> Generation data for problem 5.</p>
-
-<table>
-  <thead>
-    <tr>
-      <th>Branch</th>
-      <th>Reactance</th>
-      <th>Capacity (MW)</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>1-2</td>
-      <td>0.2</td>
-      <td>250</td>
-    </tr>
-    <tr>
-      <td>1-3</td>
-      <td>0.3</td>
-      <td>250</td>
-    </tr>
-    <tr>
-      <td>2-3</td>
-      <td>0.3</td>
-      <td>250</td>
-    </tr>
-  </tbody>
-</table>
-
-<p><strong>Table:</strong> Branch data for problem 5.</p>
-
-<p>a)  Find the least cost generating solution satisfying all the loads and line flow capacities. You should use a computer.</p>
-
-<p>b) Find the prices at each of the buses. Note, all convex optimization solvers can report the dual variables. For equality constraints, different solvers would interpret it in different ways. That is, \(Ax=b\) can be dualized as \(\lambda ^T (Ax-b)\) or \(\lambda^T (b-Ax)\). You may need to do some post processing to flip the sign of the dual variable.</p>
-
-<h2 id="problem-6">Problem 6</h2>
-
-<p>Consider DC pwoer flow. There are some generators and loads in the system. Suppose the generator costs are \(c_i x_i\). If all the \(c_i\)’s are positive, could the price at any of the load buses ever be negative? If yes, find an example. If not, prove it. Hint: consider the impact of line constraints. Also, ChatGPT gives a very meandering answer that is partly correct, partly wrong, and partly irrelevant.</p>
+<p>d) \(\min \; x \mbox{ s.t. } P_d(x \geq d) \geq 0.90\) where \(d\) is uniform from \(0\) to \(1\).</p>
 
 
   </div>
