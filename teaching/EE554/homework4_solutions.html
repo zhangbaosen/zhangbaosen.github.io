@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html>
+
+  <head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>EE 554 Largescale Electric Systems Analysis Homework Assigments</title>
+  <meta name="description" content="Baosen Zhang is an Associate Professor in the Electrical and Computer Engineering Department at the University of Washington.
+">
+
+  <link rel="stylesheet" href="/css/main.css">
+  <link rel="canonical" href="http://localhost:4000/teaching/EE554/homework4_solutions">
+  <link rel="alternate" type="application/rss+xml" title="Baosen Zhang" href="http://localhost:4000/feed.xml">
+     <script type="text/javascript" id="MathJax-script" async
+      src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
+    </script>
+</head>
+
+
+  <body>
+
+    <header class="site-header">
+
+<script src="https://techblog.lankes.org/assets/js/vendor/modernizr-2.7.1.custom.min.js"></script>
+
+<link href='//fonts.googleapis.com/css?family=PT+Sans+Narrow:400,700%7CPT+Serif:400,700,400italic' rel='stylesheet' type='text/css'>
+
+<script language="JavaScript" type="text/javascript">
+<!--
+function toggleDiv(element){
+ if(document.getElementById(element).style.display == 'none')
+  document.getElementById(element).style.display = 'block';
+ else
+       document.getElementById(element).style.display = 'none';
+}
+//-->
+</script>
+  
+  <div class="wrapper">
+
+    <a class="site-title" href="/">Baosen Zhang</a>
+
+    <nav class="site-nav">
+      <a href="#" class="menu-icon">
+        <svg viewBox="0 0 18 15">
+          <path fill="#424242" d="M18,1.484c0,0.82-0.665,1.484-1.484,1.484H1.484C0.665,2.969,0,2.304,0,1.484l0,0C0,0.665,0.665,0,1.484,0 h15.031C17.335,0,18,0.665,18,1.484L18,1.484z"/>
+          <path fill="#424242" d="M18,7.516C18,8.335,17.335,9,16.516,9H1.484C0.665,9,0,8.335,0,7.516l0,0c0-0.82,0.665-1.484,1.484-1.484 h15.031C17.335,6.031,18,6.696,18,7.516L18,7.516z"/>
+          <path fill="#424242" d="M18,13.516C18,14.335,17.335,15,16.516,15H1.484C0.665,15,0,14.335,0,13.516l0,0 c0-0.82,0.665-1.484,1.484-1.484h15.031C17.335,12.031,18,12.696,18,13.516L18,13.516z"/>
+        </svg>
+      </a>
+
+      <div class="trigger">
+         <ul class="menu">
+
+    
+     <li><a href="/about/" class="page-link">About</a>
+    
+    </li>
+    
+    
+     <li><a href="/research/" class="page-link">Research</a>
+    
+    </li>
+    
+    
+    <li><a href="/teaching/" class="page-link">Teaching</a>
+    <ul class="sub-menu">
+    
+    <li><a href="/teaching">EE 351 – Introduction to Energy Systems</a></li>
+    
+    <li><a href="/teaching/EE451">EE 451 - Wind Energy</a></li>
+    
+    <li><a href="/teaching/EE454">EE 454 - Power System Analysis</a></li>
+    
+    <li><a href="/teaching/">EE 554 – Large Scale Power Systems</a></li>
+    
+    <li><a href="/teaching/EE553">EE 553 - Power System Economics</a></li>
+    
+    <li><a href="/teaching/EE559">EE 559 – Optimization of Networks and Graphs</a></li>
+    
+    </ul>
+    
+    </li>
+    
+    
+     <li><a href="/group/" class="page-link">Group</a>
+    
+    </li>
+    
+    </ul>
+      </div>
+    </nav>
+
+  </div>
+
+</header>
+
+
+    <div class="page-content">
+      <div class="wrapper">
+        <article class="post">
+
+  <header class="post-header">
+    <h1 class="post-title">EE 554 Largescale Electric Systems Analysis Homework Assigments</h1>
+  </header>
+
+  <div class="post-content">
+    <h1 id="homework-4">Homework 4</h1>
+
+<p>Due December 4th at 11:59pm. Submit to CANVAS at <a href="https://canvas.uw.edu/courses/1917157/assignments/11913727">https://canvas.uw.edu/courses/1917157/assignments/11913727</a>. You should use a computer solver when appriopriate.</p>
+
+<h2 id="problem-1">Problem 1</h2>
+
+<p>For convex optimization problem, it is important to remember that how we write the problem matters. Consider the following problem that is not convex as written.</p>
+
+\[\begin{align}
+\max_{x} \; &amp; x_1 \cdot x_2 \\
+\text{s.t. } &amp;  x_1 \geq 0 \\ 
+&amp; x_2 \geq 0 \\ 
+&amp; x_1 + x_2 \le P
+\end{align}\]
+
+<p>a) Write it as a convex problem. That is, find an optimization problem that is convex and has the same objective value and same optimal solutions.</p>
+
+<p>b) This is the problem of finding the rectangle with the largest area when the total perimeter is constrained to be \(2P\). Prove the shape that maximizes the area is a square through duality theory. Note: duality may seem to be needlessly complex. However, it provides a way to show that given a fixed perimeter, a circle maximizes the enclosed area. That result is considerably more difficult.</p>
+
+<h3 id="solutions">Solutions.</h3>
+
+<p>a) Notice that \(\log(xy)=\log(x)+\log(y)\) (the base of the \(\log\) doesn’t matter) and using the fact that \(\log\) is monotonically increasing, the original problem is equivalent to (in the sense that they have the same \(x_1^*\) and \(x_2^*\))</p>
+
+\[\begin{align}
+\max_{x} \; &amp; \log(x_1)+\log(x_2) \\
+\text{s.t. } &amp;  x_1 \geq 0 \\ 
+&amp; x_2 \geq 0 \\ 
+&amp; x_1 + x_2 \le P
+\end{align}\]
+
+<p>b) Taking the Lagrangian gives (because the problem is maximizing, the sign of the multipliers are opposite to what we normally use in case)</p>
+
+\[\mathcal{L}=  \log(x_1)+\log(x_2) + \mu_1 x_1 + \mu_2 x_2 - \lambda (x_1+x_2 -P).\]
+
+<p>The KKT conditions are</p>
+
+\[\begin{align}
+&amp; \frac{1}{x_1}+\mu_1 - \lambda =0 \\
+&amp; \frac{1}{x_2}+\mu_2 -\lambda =0 \\ 
+&amp; x_1+x_2=P \\ 
+&amp; \mu_1 \ge 0, \; \mu_2 \geq 0, \mu_3 \geq 0 \\ 
+&amp; \mu_1 x_1=0, \; \mu_2 x_2 =0, \; \lambda (x_1+x_2 -P)
+\end{align}\]
+
+<p>We pick \(x_1=x_2=\frac{P}{2}\). To show they are optimal, it suffices to provide feasible \(\mu\)’s and a \(\lambda\). We have \(\mu_1=\mu_2=0\), and \(\lambda=\frac{2}{P}\).</p>
+
+<h2 id="problem-2">Problem 2</h2>
+
+<p>The following problem is not convex as written</p>
+
+\[\begin{align}
+\min_{x} \; &amp; a_1 x_1 + a_2 x_2 \\
+\text{s.t. } &amp;  x_1^2+x_2^2=1
+\end{align}\]
+
+<p>Find an equivalent convex problem and explain why it is equivalent.</p>
+
+<h3 id="solutions-1">Solutions.</h3>
+
+<p>We covered this in class and the equivalent convex problem is</p>
+
+\[\begin{align}
+\min_{x} \; &amp; a_1 x_1 + a_2 x_2 \\
+\text{s.t. } &amp;  x_1^2+x_2^2 \le 1
+\end{align}\]
+
+<h2 id="problem-3">Problem 3</h2>
+
+<p>We know consider optimizing power flow in the two bus network, where the voltages are fixed to be 1.</p>
+
+\[\begin{align}
+\min_{\theta_1,\theta_2} \; &amp; a_1 P_1 + a_2 P_2 \\
+\text{s.t. } &amp;  P_1=g-g \cos(\theta_1-\theta_2)+b \sin (\theta_1-\theta_2) \\
+&amp; P_2  =g-g \cos(\theta_2-\theta_1)+b \sin (\theta_2-\theta_1). 
+\end{align}\]
+
+<p>This problem is clearly nonconvex as written. Can you find an equivalent convex problem? We are not looking for a rigorous proof. An intuitive answer is fine. In fact, you should provide the answer by drawing a picture.  Note that this is related to Problem 2.</p>
+
+<h2 id="solutions-2">Solutions.</h2>
+
+<p>The geometric reason on why the problem can be made convex is shown below. Essentially, the hollow ellipse can be filled up without changing where the optimal solutions occur.</p>
+
+<p><img src="/images/ellipse_hollow.jpeg" alt="" width="400" height="400" /> <img src="/images/ellipse_full.jpeg" alt="" width="400" height="400" /></p>
+
+<h2 id="problem-4">Problem 4</h2>
+
+<p>Consider the following optimization problem, where three generators are supplying some load \(L\).</p>
+
+\[\begin{align}
+C(L)=\min_{x} \; &amp; c_1 x_1+ c_2 x_2 + c_3 x_3 \\ 
+\text{s.t. } &amp; 0 \le x_1 \le 2 \\ 
+&amp; 0 \le x_2 \le 3 \\ 
+&amp; 0 \le x_3 \\ 
+&amp; x_1+x_2+x_3=L 
+\end{align}\]
+
+<p>where \(0 &lt; c_1 &lt; c_2 &lt; c_3\).</p>
+
+<p>a) We can view the optimal objective value as a function of \(L\). Plot \(C(L)\) as a function of \(L\).</p>
+
+<p>b) Explain the shape of the function through duality theory.</p>
+
+<h3 id="solutions-3">Solutions.</h3>
+
+<p>a) The function \(C(L)\) is piecewise linear, shown below</p>
+
+<p><img src="/images/piecewise_linear.png" alt="" width="400" height="400" /></p>
+
+<p>b) Each piece of the curve is given by the multipliers associated with the load balancing constraint \(x_1+x_2+x_3=L\). The value changes because the other constraints bind at different values of \(L\). More specifically, the Lagrangian is</p>
+
+\[\mathcal{L}= c_1 x_1+ c_2 x_2 + c_3 x_3 - \underline{\mu}_1 + \overline{\mu}_1 (x_1 -2) - \underline{\mu}_2+ \overline{mu}_2 (x_2 -3) - \underline{\mu}_3 x_3 + \lambda (L-x_1-x_2-x_3)\]
+
+<p>Let’s look at when \(L=3\), where \(x_1\) hits its upper bound, \(x_2\) hits neither bound, and \(x_3\) hits its lower bound, and taking partial derivatives with respect to the \(x_i\)’s give
+\(\begin{align}
+c_1 +\overline{\mu}_1 -\lambda &amp;= 0 \\ 
+c_2  - \lambda &amp; =0 \\ 
+c_3 - \underline{\mu}_3 - \lambda &amp;= 0 \\ 
+\end{align}\) 
+and \(\lambda=c_2\). Compare with when \(L=6\), where both \(x_1\) and \(x_2\) hits both of their upper bounds
+\(\begin{align}
+c_1 +\overline{\mu}_1 -\lambda &amp;= 0 \\ 
+c_2  +\overline{\mu}_2- \lambda &amp; =0 \\ 
+c_3  - \lambda &amp;= 0 \\ 
+\end{align}\) 
+here \(\lambda=c_3\).</p>
+
+<h2 id="problem-5">Problem 5</h2>
+
+<p>Now let’s consider a three bus problem, where the three buses are connected in a trangle. We are aiming to minimize generation cost. We adopt the DC power flow model and assume that all the lines have suspetance 1.  There is a generator at each bus, and their costs are \(c_1 (x_1)= 1/2 x_1^2 + x_1\), \(c_2(x_2)=0.1 x_2^2 + 10 x_2\), and \(c_3(x_3)=x_3^2+0.5 x_3\). Each generator’s output is bounded between \(0\) and \(1\).  Bus 1 has no load, bus 2 has a load of \(L_2\) and bus 3 has a load of \(L_3\).</p>
+
+<p>a) Suppose there are no constraints on how much power can flow on each line, and \(L_2=0.2\) and \(L_3=0.5\). Find the optimal generation and the locational marginal price at each bus.</p>
+
+<p>b) Suppose there are no constraints on how much power can flow on each line. Find the region of \((L_2,L_3)\) such that the problem has a feasible solution.</p>
+
+<p>c) Suppose the flow on the line between bus 1 and bus 2 is constrained to be less than 1, between bus 1 and bus 3 is constrained to be less than 2, between bus 2 and bus 3 is constrained to be less than 1.5. Find the region of \((L_2,L_3)\) such that the problem has a feasible solution. Hint, if needed, you can run some simulations to gain an intuition.</p>
+
+<h3 id="solutions-4">Solutions.</h3>
+
+<p>a) The optimization problem is</p>
+
+\[\begin{aligned} \min_{x_1, x_2, x_3, \theta_1, \theta_2, \theta_3} \quad &amp; \frac{1}{2}x_1^2 + x_1 + 0.1 x_2^2 + 10 x_2 + x_3^2 + 0.5 x_3 \\ \text{s.t.} \quad &amp; x_1 = 2\theta_1 - \theta_2 - \theta_3 &amp; (\lambda_1) \\ &amp; x_2 - 0.2 = 2\theta_2 - \theta_1 - \theta_3 &amp; (\lambda_2) \\ &amp; x_3 - 0.5 = 2\theta_3 - \theta_1 - \theta_2 &amp; (\lambda_3) \\ &amp; 0 \le x_i \le 1, \quad i = 1, 2, 3 \end{aligned}\]
+
+<p>Solving it gives \(x_1^* = 0.3, \quad x_2^* = 0, \quad x_3^* = 0.4, \quad \lambda_1^* = \lambda_2^* = \lambda_3^* = 1.3\) (with no constraints all the LMPs are the same for DC OPF).</p>
+
+<p>b) This set is all \((L_2,L_3)\) that satisfies</p>
+
+\[\begin{aligned} &amp; x_1 = 2\theta_1 - \theta_2 - \theta_3  \\ &amp; x_2 - L_2 = 2\theta_2 - \theta_1 - \theta_3  \\ &amp; x_3 - L_3 = 2\theta_3 - \theta_1 - \theta_2  \\ &amp; 0 \le x_i \le 1, \quad i = 1, 2, 3 \end{aligned}\]
+
+<p>This is a polytope in \(\mathbb{R}^2\), which looks like</p>
+
+<p><img src="/images/polytope_1.png" alt="" width="400" height="400" /></p>
+
+<p>c) The set now becomes all \((L_2,L_3)\) that satisfies</p>
+
+\[\begin{aligned} &amp; x_1 = 2\theta_1 - \theta_2 - \theta_3 \\ &amp; x_2 - L_2 = 2\theta_2 - \theta_1 - \theta_3   \\ &amp; x_3 - L_3 = 2\theta_3 - \theta_1 - \theta_2  \\ &amp; 0 \le x_i \le 1, \quad i = 1, 2, 3 \\
+&amp; -2 \leq \theta_1-\theta_3 \leq 2 \\
+&amp; -1.5 \leq \theta_2-\theta_3 \leq 1.5  \end{aligned}\]
+
+<p>This is a smaller set since we have more constraints, as shown below</p>
+
+<p><img src="/images/polytope_2.png" alt="" width="400" height="400" /></p>
+
+<h2 id="problem-6">Problem 6</h2>
+
+<p>Consider DC pwoer flow. There are some generators and loads in the system. Suppose the generator costs are \(c_i x_i\), and each line has some rating that limits how much power can flow through it. If all the \(c_i\)’s are positive, could the price at any of the load buses ever be negative? If yes, find an example. If not, prove it.</p>
+
+<h3 id="solutions-5">Solutions.</h3>
+
+<p>The answer is yes. Because power flow is governed by Kirchoff’s voltage law, which shows up in DC power flow as a constraint on the power flows across a cycle (namely they have to sum up to zero). This constraint can interact with line congestions, so increased load can relieve congestion by give other flows ``more room’’ to transfer power from the cheaper generator. Note that the cycle constraint is not an explicit constraint, rather it is encoded by the matrix that relates angles to power injections. For a concrete example, see the optimization problem associated with a three-bus network,</p>
+
+\[\begin{aligned}
+\min_{g,\theta}\quad &amp; 10\,g_1 + 30\,g_2 \\
+\text{s.t.}\quad &amp; g_1 = (\theta_1-\theta_2) + (\theta_1-\theta_3) &amp;&amp; (\lambda_1)\\
+&amp; g_2 - 90 = (\theta_2-\theta_1) + (\theta_2-\theta_3) &amp;&amp; (\lambda_2)\\
+&amp; -10 = (\theta_3-\theta_1) + (\theta_3-\theta_2) &amp;&amp; (\lambda_3)\\
+&amp; -20 \le \theta_2-\theta_3 \le 20 \\
+&amp; \theta_3 = 0,\quad g_1, g_2 \ge 0
+\end{aligned}\]
+
+<p>we can check that at optimal, \(\lambda_1 = 10\), \(\lambda_2 = 30\) and \(\lambda_3 = -10\).</p>
+
+  </div>
+
+    <script type="text/javascript" id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+</article>
+
+
+      </div>
+    </div>
+
+    <footer class="site-footer">
+
+  <div class="wrapper">
+
+    <h2 class="footer-heading">Baosen Zhang</h2>
+
+    <div class="footer-col-wrapper">
+      <div class="footer-col footer-col-1">
+        <ul class="contact-list">
+          <li>Baosen Zhang</li>
+          <li><a href="mailto:zhangbao@uw.edu">zhangbao@uw.edu</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col footer-col-2">
+        <ul class="social-media-list">
+          
+
+          
+        </ul>
+      </div>
+
+      <div class="footer-col footer-col-3">
+        <p>Baosen Zhang is an Associate Professor in the Electrical and Computer Engineering Department at the University of Washington.
+</p>
+      </div>
+    </div>
+
+  </div>
+
+</footer>
+
+
+   <script type="text/javascript" id="MathJax-script" async
+      src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
+    </script>
+    
+  </body>
+
+</html>
+
